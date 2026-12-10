@@ -123,6 +123,18 @@ const jsonLd = [
     .blog-content {
       line-height: 1.8;
     }
+    /* Measure: cap prose text at ~70 characters per line. Tables, code blocks
+       and floated figures keep the full container width. */
+    .blog-content :global(:is(p, ul, ol, blockquote)) {
+      max-width: 60ch;
+    }
+    .blog-content :global(:is(p, li, blockquote)) {
+      text-wrap: pretty;
+    }
+    .blog-content :global(:is(h1, h2, h3, h4)) {
+      line-height: 1.25;
+      text-wrap: balance;
+    }
     .blog-content :where(h1, h2, h3, h4) {
       font-family: 'JetBrains Mono', monospace !important;
       font-weight: 700 !important;
@@ -261,7 +273,7 @@ const jsonLd = [
           <span>{readingTimeLabel}</span>
         </div>
         
-        <h1 class="text-4xl md:text-5xl font-bold mb-4">
+        <h1 class="text-4xl md:text-5xl font-bold leading-[1.15] text-balance mb-4">
           {post.data.title}
         </h1>
         
