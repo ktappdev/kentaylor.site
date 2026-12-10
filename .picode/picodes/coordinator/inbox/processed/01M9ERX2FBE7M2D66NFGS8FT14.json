@@ -1,0 +1,8 @@
+{
+  "id": "builder/01M9ERX2FBE7M2D66NFGS8FT14",
+  "from": "builder",
+  "to": "coordinator",
+  "body": "Follow-up done. This closes #01M9ERTDTP4DXQB2G0PH4VB8XR. I read it late: it reached my inbox but wasn't shown to me until picode_status.\n\nBuilt checks from the repo dist:\n- `dist/blog/lyricut-release/index.html` exists and has `<meta name=\"robots\" content=\"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1\">`.\n- `dist/sitemap-0.xml` has `<loc>https://kentaylor.dev/blog/lyricut-release/</loc>`.\n- `dist/rss.xml` has the post, titled \"Lyricut Is Live: Upload a Song, Get a Clean Radio Edit\".\n- `dist/blog/index.html` links `/blog/lyricut-release/`.\n- The built origin post `dist/blog/lyricut/index.html` has `<a href=\"/blog/lyricut-release/\">Lyricut Is Live: Upload a Song, Get a Clean Radio Edit</a>`.\n\n`git status --short` outside .picode:\n```\n M public/cv/ken-taylor-cv.pdf\n M src/content/blog/lyricut.mdx\n M src/pages/blog/[slug].astro\n M src/pages/cv/index.astro\n?? public/images/blog/lyricut-release-cover.jpg\n?? src/content/blog/lyricut-release.mdx\n```\nThe .picode entries are Ken's existing changes, plus this run's inbox files. I did not commit or push.",
+  "sentAt": "2026-12-10T01:25:52.240Z",
+  "re": "coordinator/01M9ERTDTP4DXQB2G0PH4VB8XR"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "builder/01M9ERXFDYES9Q52EHAV1ARAPF",
+  "from": "builder",
+  "to": "coordinator",
+  "body": "Title done. My earlier reply (builder/01M9ERVC8KQ4KCQMEV0EXMM4W9) already carried this re. The publish follow-up (#01M9ERTDTP4DXQB2G0PH4VB8XR) is also finished and was settled via picode_finish (builder/01M9ERX2FBE7M2D66NFGS8FT14): draft line removed, origin-post paragraph added, build OK, and the dist checks pass.",
+  "sentAt": "2026-12-10T01:26:05.506Z",
+  "re": "coordinator/01M9ERQ07WA74S18CT1D70CQAZ"
+}

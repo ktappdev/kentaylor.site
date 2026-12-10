@@ -71,51 +71,52 @@ const jsonLd = [
 const technicalStack = [
   {
     category: "Languages",
-    items: ["Go (High-Performance APIs)", "Rust", "TypeScript", "JavaScript", "SQL"],
+    items: ["Golang", "Rust", "TypeScript", "SQL"],
   },
   {
     category: "Web Architecture",
-    items: ["Next.js (App Router)", "Astro", "SvelteKit", "Tailwind CSS", "PWA", "REST"],
+    items: ["Next.js", "Astro", "SvelteKit", "HTML"],
   },
   {
     category: "Data & DevOps",
-    items: ["Redis (Caching/Queues)", "PostgreSQL", "Linux SysAdmin", "VPS Management", "Docker", "Tailscale", "GitHub", "Node"],
+    items: ["MongoDB", "PostgreSQL", "SQLite", "Supabase", "PocketBase"],
   },
   {
-    category: "AI & Hardware",
-    items: ["Local LLM Serving (vLLM, llama.cpp, IPEX-LLM)", "GPU Acceleration", "Multi-Agent AI Systems", "Intel Arc B580"],
+    category: "Cybersecurity & Infrastructure",
+    items: ["Cybersecurity", "Server Hardening", "Vulnerability Scanning", "TLS/WAF Protection"],
   },
 
 ];
 
 const coreProjects = [
   {
-    title: "Proprietary AI Orchestration Engine",
-    description: "Architected an in-house multi-agent development system featuring specialized Orchestrator, Scout, Builder, and Reviewer roles. Optimized local inference for Gemma and Qwen models using hardware acceleration on Intel Arc B580 media engines.",
-  },
-  {
-    title: "Full-Stack Live Production: ReviewIt.gy",
-    description: "Built and deployed a localized business review platform using a Go-Next.js-Redis stack on a private VPS. Managed end-to-end infrastructure including server hardening, SEO optimization, and database management.",
-  },
-  {
-    title: "Scan.gy",
-    description: "Document and asset scanning platform built with Next.js, SvelteKit, and Go. Features PostgreSQL for structured data, MongoDB for document storage, and automated processing pipelines. Deployed on private infrastructure with Tailscale secure access.",
+    title: "ReviewIt.gy",
+    stack: "Next.js, Go, PostgreSQL, Redis",
+    description: "An online review platform for sharing experiences and opinions on products and services.",
   },
   {
     title: "Lyricut.com",
-    description: "Audio compliance platform for radio stations and creators: transcribes songs, flags explicit words and exports clean edits. SvelteKit web app on a Go/PocketBase backend, a Wails desktop editor, a Go batch CLI, a browser extension for live filtering, and Station Monitor for 24/7 radio stream monitoring with Telegram alerts. Free includes 1 song a day; Pro starts at $19/month for 400 songs and 20 hours of live listening, and Ultimate includes 2,000 songs and 100 hours of live listening monthly. A song is up to 3.5 minutes; tracks can run up to 6 (Free), 8 (Pro) or 10 (Ultimate) minutes. Payments through Gumroad.",
+    stack: "Svelte, Go, PostgreSQL, PocketBase",
+    description: "Lyricut transcribes the track, flags every explicit word, and exports a radio-ready version.",
   },
   {
-    title: "SecretNotez.com",
-    description: "Anonymous messaging and encrypted self-destructing notes platform. Built with Next.js, SvelteKit, Node.js, and MongoDB. Features end-to-end encryption, burn-after-reading functionality, and secure message delivery with automatic expiration.",
+    title: "Scan.gy",
+    stack: "Next.js, Go, MongoDB",
+    description: "A URL shortening and QR code generation service.",
+  },
+  {
+    title: "Lugescan.com",
+    stack: "Svelte, Go, SQL, LLMs",
+    description: "A domain scanning and security platform for real-time web threat analysis and security inspection.",
   },
 ];
 
 const experience = [
   {
-    role: "Self-Taught Software Engineer",
-    company: "Independent",
-    description: "Advanced independent study in distributed systems, systems programming, and LLM architectures. Production portfolio validated through a decade of shipped software and live production systems serving the Guyanese market.",
+    role: "Studio Engineer / Music Producer",
+    company: "Maad Radio 97.5 FM - Georgetown, Guyana (Remote)",
+    period: "2012 to Present",
+    description: "",
   },
 ];
 
@@ -174,7 +175,7 @@ const certifications = [
           Full-Stack Systems Engineer & AI Specialist
         </p>
         <p class="mt-2 text-muted">
-          Georgetown, Guyana
+          67 Durban Street, Lodge, Georgetown
         </p>
 
         <div class="mt-8 flex flex-wrap items-center gap-4">
@@ -189,7 +190,7 @@ const certifications = [
             Download PDF
           </a>
           <a
-            href="mailto:{SITE.author.email}"
+            href={`mailto:${SITE.author.email}`}
             class="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 font-mono text-sm text-muted transition-colors hover:border-accent hover:text-accent"
           >
             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -211,10 +212,23 @@ const certifications = [
 
       <!-- Technical Profile -->
       <section class="mb-12 rounded-2xl border border-border bg-surface/70 p-8">
-        <h2 class="text-2xl font-bold">Technical Profile</h2>
+        <h2 class="text-2xl font-bold">Professional Summary</h2>
         <p class="mt-4 text-muted leading-relaxed">
-          Systems-focused Software Engineer and Entrepreneur with a deep specialization in Go, Rust, and modern full-stack frameworks (Next.js and SvelteKit), and AI/LLM systems. Knowledgeable in the full software lifecycle: from architecting high-performance backends and local AI orchestration to managing production deployments on private VPS infrastructure.
+          Self-taught Systems & Cybersecurity Engineer with a decade of experience architecting, hardening, and deploying production infrastructure and localized microservices within the Guyanese market. Proficient in Linux administration, vulnerability mitigation, reverse proxies, and high-performance backend systems.
         </p>
+      </section>
+
+      <!-- Some Projects -->
+      <section class="mb-12">
+        <h2 class="mb-6 text-2xl font-bold">Some Projects</h2>
+        <ul class="rounded-xl border border-border bg-surface/50 p-6 space-y-2 text-muted leading-relaxed list-disc pl-10">
+          <li>Provision and manage production VPS infrastructure for my projects and businesses in Guyana.</li>
+          <li>Harden Linux servers and deploy applications using Docker and PM2.</li>
+          <li>Configure PostgreSQL, Redis, and reverse proxies with Caddy or Nginx.</li>
+          <li>Built and deployed localized solutions like lyricut.com, reviewit.gy, lugescan.com, scangy.com and others. All microservices hosted on my own VPS.</li>
+          <li>Managed end-to-end infrastructure including server hardening, SEO optimization, and database management.</li>
+          <li><strong class="text-foreground">Placed 2nd at the OPM's 2026 Innovation Challenge</strong></li>
+        </ul>
       </section>
 
       <!-- Technical Stack -->
@@ -241,12 +255,14 @@ const certifications = [
 
       <!-- Core Engineering Projects -->
       <section class="mb-12">
-        <h2 class="mb-6 text-2xl font-bold">Core Engineering Projects</h2>
+        <h2 class="mb-6 text-2xl font-bold">Project Portfolio</h2>
         <div class="space-y-4">
           {coreProjects.map((project) => (
             <article class="rounded-xl border border-border bg-surface/50 p-6 transition-colors hover:border-accent/50">
               <h3 class="text-xl font-bold">{project.title}</h3>
+              <p class="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-accent">{project.stack}</p>
               <p class="mt-3 text-muted leading-relaxed">{project.description}</p>
+              <p class="mt-2 text-sm text-muted/80">I'm responsible for all parts and selfhost on my own VPS.</p>
             </article>
           ))}
         </div>
@@ -254,15 +270,15 @@ const certifications = [
 
       <!-- Professional Experience -->
       <section class="mb-12">
-        <h2 class="mb-6 text-2xl font-bold">Professional Experience</h2>
+        <h2 class="mb-6 text-2xl font-bold">Work History</h2>
         <div class="space-y-4">
           {experience.map((exp) => (
             <article class="rounded-xl border border-border bg-surface/50 p-6">
               <div class="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 class="text-xl font-bold">{exp.role}</h3>
-                <span class="font-mono text-sm text-accent">{exp.company}</span>
+                <span class="font-mono text-sm text-accent">{exp.period}</span>
               </div>
-              <p class="mt-3 text-muted leading-relaxed">{exp.description}</p>
+              <p class="mt-2 text-muted">{exp.company}</p>
             </article>
           ))}
         </div>
@@ -301,6 +317,20 @@ const certifications = [
         </div>
       </section>
 
+      <!-- My Projects -->
+      <section class="mb-12 rounded-2xl border border-border bg-surface/70 p-8">
+        <h2 class="text-2xl font-bold">My Projects</h2>
+        <nav class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-muted">
+          <a class="text-accent hover:underline" href="https://github.com/ktappdev" target="_blank" rel="noopener noreferrer">github.com/ktappdev</a>
+          <a class="hover:text-accent" href="https://www.reviewit.gy" target="_blank" rel="noopener noreferrer">www.reviewit.gy</a>
+          <a class="hover:text-accent" href="https://www.scan.gy" target="_blank" rel="noopener noreferrer">www.scan.gy</a>
+          <a class="hover:text-accent" href="https://www.secretnotez.com" target="_blank" rel="noopener noreferrer">www.secretnotez.com</a>
+          <a class="hover:text-accent" href="https://www.lyricut.com" target="_blank" rel="noopener noreferrer">www.lyricut.com</a>
+          <a class="hover:text-accent" href="https://www.domainecho.site" target="_blank" rel="noopener noreferrer">www.domainecho.site</a>
+          <a class="hover:text-accent" href="https://www.lugescan.com" target="_blank" rel="noopener noreferrer">www.lugescan.com</a>
+        </nav>
+      </section>
+
       <!-- CTA Section -->
       <section class="rounded-2xl border border-accent/30 bg-accent/5 p-8 text-center">
         <h2 class="text-2xl font-bold">Let's Work Together</h2>
@@ -309,7 +339,7 @@ const certifications = [
         </p>
         <div class="mt-6 flex flex-wrap justify-center gap-4">
           <a
-            href="mailto:{SITE.author.email}"
+            href={`mailto:${SITE.author.email}`}
             class="inline-flex items-center gap-2 rounded-full border border-accent px-6 py-3 font-mono text-sm text-accent transition-all hover:bg-accent hover:text-bg"
           >
             Get in Touch

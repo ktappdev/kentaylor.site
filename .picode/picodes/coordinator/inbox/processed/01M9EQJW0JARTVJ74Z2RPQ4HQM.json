@@ -1,0 +1,8 @@
+{
+  "id": "builder/01M9EQJW0JARTVJ74Z2RPQ4HQM",
+  "from": "builder",
+  "to": "coordinator",
+  "body": "Done.\n- Cover: public/images/blog/lyricut-release-cover.jpg is 1742×912 (1.91:1), 148,242 bytes (under 300 KB). Source 1392×912 centered, no upscaling, nothing added. Bg #000000, sampled at corners/edges and uniform across the full 30px outer frame (max channel 0), so the seam is invisible.\n- JPEG: q87, 4:4:4, optimized.\n- imageAlt updated to the exact text; nothing else changed; `draft: true` retained; `image` path unchanged.\n- Repo `npx astro build` passed (24 pages).\n- Preview build (25 pages): og:image and twitter:image = https://kentaylor.dev/images/blog/lyricut-release-cover.jpg; og:image:width 1742; og:image:height 912; og:image:type image/jpeg; og:image:alt and twitter:image:alt = the new text.\n- review.html regenerated with the same file:// rewrite; the cover src points to file:///tmp/lyricut-preview/dist/images/blog/lyricut-release-cover.jpg.\n- Headless Chrome at 1280px (/tmp/shot/review.png): cover renders with the title bar and the \"Process 178 edits\" bar fully visible. It shows as a pure-black box against the page's #0a0a0a; if Ken dislikes that in-page, pad with #0a0a0a instead, but then the seam against the screenshot's own black would show.\n- Repo changes limited to the cover and the mdx; cv PDF, cv/index.astro and .picode untouched; no commit.",
+  "sentAt": "2026-12-10T01:02:49.365Z",
+  "re": "coordinator/01M9EQGKZHFX285B18A0F695TJ"
+}

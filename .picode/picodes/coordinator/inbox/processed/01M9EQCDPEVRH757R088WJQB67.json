@@ -1,0 +1,8 @@
+{
+  "id": "builder-1/01M9EQCDPEVRH757R088WJQB67",
+  "from": "builder-1",
+  "to": "coordinator",
+  "body": "Handoff (completed)\nchanged: src/content/blog/lyricut-release.mdx frontmatter: seoTitle → \"Lyricut Audio Cleaner: Clean Explicit Songs, Free to Try\" (56 chars) and seoDescription → \"...remove just the vocals over a word. Try one song free.\" (149 chars). draft: true kept. src/pages/blog/[slug].astro comment now says \"~70 characters per line\". Repo `npx astro build` passed (24 pages). I copied the mdx into /tmp/lyricut-preview with draft: false, rebuilt it (25 pages), and regenerated dist/blog/lyricut-release/review.html with the same file:// rewrite. It has no leftover /_vercel/image URLs. Built tags in /tmp/lyricut-preview/dist/blog/lyricut-release/index.html: <title> = \"Lyricut Audio Cleaner: Clean Explicit Songs, Free to Try\"; og:title = \"Lyricut Audio Cleaner: Clean Explicit Songs, Free to Try\"; meta description = \"Lyricut transcribes the actual audio, flags explicit words for review on the waveform, and can remove just the vocals over a word. Try one song free.\"\nleft unverified: I didn't re-screenshot review.html. This change only touches frontmatter and a comment. I also didn't check og:description or twitter:description; I only read <title>, og:title and meta description.",
+  "sentAt": "2026-12-10T00:59:18.094Z",
+  "re": "coordinator/01M9EQBPGMYKC34MCD8BE89DBW"
+}

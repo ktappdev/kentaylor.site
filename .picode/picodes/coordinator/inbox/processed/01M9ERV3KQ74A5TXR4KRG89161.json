@@ -1,0 +1,7 @@
+{
+  "id": "builder/01M9ERV3KQ74A5TXR4KRG89161",
+  "from": "builder",
+  "to": "coordinator",
+  "body": "Title changed and verified. Built values from /tmp/lyricut-preview/dist for lyricut-release:\n- `<h1>`: \"Lyricut Is Live: Upload a Song, Get a Clean Radio Edit\"\n- BlogPosting `headline`: \"Lyricut Is Live: Upload a Song, Get a Clean Radio Edit\"\n- RSS `<title>` (rss.xml item for /blog/lyricut-release/): \"Lyricut Is Live: Upload a Song, Get a Clean Radio Edit\"\n- `<title>` tag (unchanged, from seoTitle): \"Lyricut Audio Cleaner: Clean Explicit Songs, Free to Try\"\n\n/tmp/lyricut-preview/dist/blog/lyricut-release/review.html is regenerated. It has 0 `/_vercel/image` URLs and no root-relative `src`/`href`/`url()` left. The cover is `file:///tmp/lyricut-preview/dist/images/blog/lyricut-release-cover.jpg`, and that file exists. The only linked stylesheet is the Google Fonts `<link>`, which was already in the old file.\n\nRepo git status outside .picode is unchanged apart from the expected files: the cv pdf, `[slug].astro` and `cv/index.astro` modifications you said to leave alone, plus the untracked cover jpg and `lyricut-release.mdx`. I changed nothing else, and made no commit, deploy or server.",
+  "sentAt": "2026-12-10T01:24:47.864Z"
+}

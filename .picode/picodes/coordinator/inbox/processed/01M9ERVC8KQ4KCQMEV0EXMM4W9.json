@@ -1,0 +1,8 @@
+{
+  "id": "builder/01M9ERVC8KQ4KCQMEV0EXMM4W9",
+  "from": "builder",
+  "to": "coordinator",
+  "body": "Done. Title changed; repo `npx astro build` OK; preview rebuilt (25 pages) and review.html regenerated (0 /_vercel/image, cover resolves via file://). Preview dist: h1 = BlogPosting headline = RSS title = \"Lyricut Is Live: Upload a Song, Get a Clean Radio Edit\"; <title> stays seoTitle. Details in my picode_finish. I see a second owed request (#01M9ERTDTP4DXQB2G0PH4VB8XR) that I haven't read yet; reading it now.",
+  "sentAt": "2026-12-10T01:24:56.723Z",
+  "re": "coordinator/01M9ERQ07WA74S18CT1D70CQAZ"
+}
