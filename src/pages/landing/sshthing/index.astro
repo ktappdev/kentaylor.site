@@ -10,8 +10,8 @@ const sshThing = {
     github: 'https://github.com/ktappdev',
     twitter: 'https://twitter.com/ktappdev'
   },
-  primaryCta: { text: 'Get SSH THING', link: 'TBD' },
-  secondaryCta: { text: 'View Documentation', link: 'TBD' },
+  primaryCta: { text: 'Get SSH THING', link: 'https://github.com/ktappdev/ssh-thing/releases/latest' },
+  secondaryCta: { text: 'View Documentation', link: 'https://github.com/ktappdev/ssh-thing#readme' },
   oneLiner: 'Written in rust for small footprint',
   shortDescription: 'A simple desktop SSH client for fast access, saved hosts, and secure storage.',
   longDescription: 'Tired of juggling SSH connections? SSH THING makes it easy to save host profiles, connect in one click, and run repeatable commands. No fancy backend, no telemetry—just reliable access.',
@@ -49,6 +49,7 @@ const sshThing = {
   description={sshThing.seo.metaDescription}
   keywords={sshThing.seo.keywords.split(', ')}
   image={{ src: sshThing.image.src, alt: sshThing.image.alt }}
+  robots="noindex,follow"
 >
   <!-- Hero Section (Friendly + Image Support) -->
   <section class="relative min-h-screen flex flex-col items-center justify-center px-6 bg-[var(--color-bg)] text-white grid-bg">
@@ -119,7 +120,7 @@ const sshThing = {
   <footer class="py-8 px-6 bg-[var(--color-bg)] text-white border-t border-gray-800">
     <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
       <div class="mb-4 md:mb-0">
-        <p class="mb-2">{sshThing.publisher} • Support: <a href="mailto:{sshThing.supportEmail}" class="text-green-500">{sshThing.supportEmail}</a></p>
+        <p class="mb-2">{sshThing.publisher} • Support: <a href={`mailto:${sshThing.supportEmail}`} class="text-green-500">{sshThing.supportEmail}</a></p>
         <p class="text-sm text-gray-400">This product has been tested to meet accessibility guidelines.</p>
       </div>
       <div class="flex gap-4">

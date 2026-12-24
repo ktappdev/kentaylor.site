@@ -1,13 +1,20 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import Navigation from '../../components/UI/Navigation';
-import Footer from '../../components/UI/Footer';
+import Navigation from '../../components/UI/Navigation.astro';
+import Footer from '../../components/UI/Footer.astro';
 import Breadcrumbs from '../../components/Blog/Breadcrumbs.astro';
 import { getPublishedBlogPosts } from '../../lib/blog';
 import { getPostSlug } from '../../lib/post-slug';
 import { buildBreadcrumbSchema } from '../../lib/structured-data';
 
-const posts = await getPublishedBlogPosts();
+// Built here because the define:vars script below can't import getPostSlug().
+const posts = (await getPublishedBlogPosts()).map((post) => ({
+  slug: getPostSlug(post),
+  title: post.data.title,
+  excerpt: post.data.excerpt,
+  date: post.data.date,
+  tags: post.data.tags,
+}));
 const pageTitle = 'Search Blog | Ken Taylor';
 const jsonLd = [
   buildBreadcrumbSchema([
@@ -24,9 +31,9 @@ const jsonLd = [
   robots="noindex,follow"
   jsonLd={jsonLd}
 >
-  <Navigation client:load transition:persist />
+  <Navigation />
   
-  <main id="main-content" class="pt-24 pb-16 min-h-screen">
+  <main id="main-content" class="pt-10 pb-16 min-h-screen">
     <div class="max-w-4xl mx-auto px-6">
       <Breadcrumbs
         items={[
@@ -59,17 +66,9 @@ const jsonLd = [
     </div>
   </main>
   
-  <Footer client:visible />
+  <Footer />
   
-  <script define:vars={{ posts }}>
-    const postsData = posts.map(post => ({
-      slug: getPostSlug(post),
-      title: post.data.title,
-      excerpt: post.data.excerpt,
-      date: post.data.date,
-      tags: post.data.tags,
-    }));
-    
+  <script define:vars={{ posts }} data-astro-rerun>
     const searchInput = document.getElementById('search-input');
     const resultsContainer = document.getElementById('search-results');
     const noResults = document.getElementById('no-results');
@@ -114,7 +113,7 @@ const jsonLd = [
         return;
       }
       
-      const filtered = postsData.filter(post => 
+      const filtered = posts.filter(post => 
         post.title.toLowerCase().includes(query) ||
         post.excerpt.toLowerCase().includes(query) ||
         post.tags.some(tag => tag.toLowerCase().includes(query))

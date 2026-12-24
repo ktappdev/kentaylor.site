@@ -1,19 +1,28 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Navigation from '../components/UI/Navigation';
-import HeroScene from '../components/Hero/HeroScene';
-import ScrollIndicator from '../components/Hero/ScrollIndicator';
-import AboutCard from '../components/About/AboutCard';
-import ProjectGrid from '../components/Projects/ProjectGrid';
+import Navigation from '../components/UI/Navigation.astro';
+import Footer from '../components/UI/Footer.astro';
 import LyricutPromo from '../components/Promo/LyricutPromo.astro';
-import BlogList from '../components/Blog/BlogList';
-import Footer from '../components/UI/Footer';
-import { getPublishedBlogPosts } from '../lib/blog';
-import { getPublishedProjects } from '../lib/projects';
+import ProductCard from '../components/Products/ProductCard.astro';
+import { getPostUrl, getPublishedBlogPosts } from '../lib/blog';
+import { getProjectsByPage } from '../lib/projects';
 import { buildHomePageSchemas } from '../lib/structured-data';
 
-const sortedPosts = (await getPublishedBlogPosts()).slice(0, 3);
-const projects = await getPublishedProjects();
+const posts = (await getPublishedBlogPosts()).slice(0, 3);
+const products = await getProjectsByPage('products');
+const featured = products.filter((product) => product.data.featured);
+const alsoLive = products.filter((product) => !product.data.featured).slice(0, 4);
+
+// Decorative waveform; the flat stretches stand for muted words.
+const muted = [[21, 25], [47, 49], [78, 83]];
+const bars = Array.from({ length: 112 }, (_, i) =>
+  muted.some(([from, to]) => i >= from && i <= to)
+    ? null
+    : 18 + Math.round(82 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.23))),
+);
+
+// Post dates are date-only, so format in UTC to keep the written day.
+const dateFormat = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 ---
 
 <Layout
@@ -29,116 +38,139 @@ const projects = await getPublishedProjects();
     'Go developer Guyana',
     'Lugetech',
   ]}
-  jsonLd={buildHomePageSchemas(projects)}
+  jsonLd={buildHomePageSchemas([...featured, ...alsoLive])}
 >
-  <Navigation client:load transition:persist />
-  
-  <main id="main-content">
-    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
-    <div class="absolute inset-0 z-0">
-      <HeroScene client:only="react" />
-      <noscript><p class="text-muted text-center text-sm mt-4">3D scene requires JavaScript</p></noscript>
-    </div>
-    
-    <div class="relative z-10 text-center px-6 w-[min(95vw,100rem)] mx-auto">
-      <style>
-        @keyframes letterReveal {
-          from {
-            opacity: 0;
-            transform: translateY(100%) rotateX(-90deg);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0) rotateX(0);
-          }
-        }
-        .letter {
-          display: inline-block;
-          opacity: 0;
-          animation: letterReveal 0.6s ease-out forwards;
-        }
-        .letter:nth-of-type(1) { animation-delay: 0.3s; }
-        .letter:nth-of-type(2) { animation-delay: 0.38s; }
-        .letter:nth-of-type(3) { animation-delay: 0.46s; }
-        .letter:nth-of-type(4) { animation-delay: 0.54s; }
-        .letter:nth-of-type(5) { animation-delay: 0.62s; }
-        .letter:nth-of-type(6) { animation-delay: 0.7s; }
-        .letter:nth-of-type(7) { animation-delay: 0.78s; }
-        .letter:nth-of-type(8) { animation-delay: 0.86s; }
-        .letter:nth-of-type(9) { animation-delay: 0.94s; }
-        .letter:nth-of-type(10) { animation-delay: 1.02s; }
-        @keyframes gradientLine {
-          from { transform: scaleX(0); }
-          to { transform: scaleX(1); }
-        }
-        .gradient-line {
-          transform-origin: left;
-          animation: gradientLine 1s ease-out 1.5s forwards;
-          transform: scaleX(0);
-        }
-        @keyframes subtitleFadeIn {
-          from { opacity: 0; transform: translateY(20px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        .subtitle {
-          opacity: 0;
-          animation: subtitleFadeIn 0.8s ease-out 1.2s forwards;
-        }
-      </style>
-      <h1 class="text-[clamp(3.5rem,7vw,9rem)] md:whitespace-nowrap font-bold leading-none tracking-tighter font-mono">
-        <span class="sr-only">Ken Taylor</span>
-        <span aria-hidden="true">
-          <span class="letter hover:text-accent transition-colors duration-300 cursor-default">K</span>
-          <span class="letter hover:text-accent transition-colors duration-300 cursor-default">E</span>
-          <span class="letter hover:text-accent transition-colors duration-300 cursor-default">N</span>
-          <br class="md:hidden" />
-          <span class="letter md:ml-[0.25em] hover:text-accent transition-colors duration-300 cursor-default">T</span>
-          <span class="letter hover:text-accent transition-colors duration-300 cursor-default">A</span>
-          <span class="letter hover:text-accent transition-colors duration-300 cursor-default">Y</span>
-          <span class="letter hover:text-accent transition-colors duration-300 cursor-default">L</span>
-          <span class="letter hover:text-accent transition-colors duration-300 cursor-default">O</span>
-          <span class="letter hover:text-accent transition-colors duration-300 cursor-default">R</span>
-        </span>
-      </h1>
-      <p class="subtitle text-muted text-lg md:text-xl font-mono tracking-wide mt-6 md:mt-8">
-        <span class="text-accent">&gt;</span> Code • Guyana • ktappdev
-      </p>
-      <div class="gradient-line mt-8 h-px bg-gradient-to-r from-accent via-accent/50 to-transparent"></div>
-    </div>
-    
-    <ScrollIndicator client:load />
-  </section>
-  
-  <AboutCard client:visible />
-  
-  <LyricutPromo />
+  <!-- Old links point at /#projects, which now lives on its own page. -->
+  <script is:inline slot="head">
+    if (location.hash === '#projects') location.replace('/projects/');
+  </script>
 
-  <ProjectGrid projects={projects} client:visible />
-  
-  <BlogList posts={sortedPosts} client:visible />
-  
-  <section class="py-24 md:py-32 border-t border-border">
-    <div class="max-w-4xl mx-auto px-6 text-center">
-      <h2 class="text-4xl md:text-5xl font-bold mb-4">
-        <span class="text-accent">#</span> Let's Work Together
-      </h2>
-      <p class="text-muted mb-8 max-w-2xl mx-auto">
-        Open to software engineering roles, freelance projects, and collaborations.
-      </p>
-      <div class="flex flex-wrap justify-center gap-4">
-        <a href="mailto:kentaylorappdev@gmail.com" class="px-6 py-3 bg-accent text-bg font-semibold rounded hover:bg-accent-dim transition-colors">
-          Get in Touch
-        </a>
-        <a href="https://github.com/ktappdev" target="_blank" rel="noopener noreferrer" class="px-6 py-3 border border-border text-text font-semibold rounded hover:border-accent hover:text-accent transition-colors">
-          GitHub
-        </a>
-        <a href="https://gy.linkedin.com/in/ken-taylor-16006280" target="_blank" rel="noopener noreferrer" class="px-6 py-3 border border-border text-text font-semibold rounded hover:border-accent hover:text-accent transition-colors">
-          LinkedIn
-        </a>
+  <Navigation />
+
+  <main id="main-content">
+    <div class="wrap hero">
+      <h1><span>Ken</span> <span>Taylor</span></h1>
+      <div class="intro">
+        <p>Software engineer in Georgetown, Guyana. I build Lyricut, ReviewIt.gy and more.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/products/">See the products</a>
+          <a class="btn" href="https://github.com/ktappdev">GitHub</a>
+        </div>
+      </div>
+      <div class="wave" aria-hidden="true">
+        {bars.map((height) => (height === null ? <i class="m" /> : <i style={`--h:${height}%`} />))}
       </div>
     </div>
-  </section>
-  
-  <Footer client:visible />
+
+    {featured.map((product) => <LyricutPromo product={product} eager />)}
+
+    <section class="section" aria-labelledby="also">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="also" class="section-title">Also live</h2>
+          <a class="text-link" href="/products/">All products</a>
+        </div>
+        <div class="card-grid card-grid-pairs">
+          {alsoLive.map((product) => <ProductCard product={product} />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" aria-labelledby="about-title">
+      <div class="wrap">
+        <img src="/images/ken-taylor.webp" alt="Ken Taylor" width="640" height="693" loading="lazy" />
+        <div>
+          <h2 id="about-title" class="section-title">Self-taught, from internet cafes to VPS</h2>
+          <p>I started at about 14 or 15, writing bash on my uncle's computer. I co-founded Lugetech and build mostly in Go, Rust and TypeScript, with a lot of time on AI and self-hosting.</p>
+          <p>I also work in radio and produce music at Brutal Tracks Recording Studio, which is how Lyricut happened.</p>
+          <div class="actions">
+            <a class="text-link" href="/about/">More about me</a>
+            <a class="text-link" href="/projects/">Past projects and client work</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section posts" aria-labelledby="writing">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="writing" class="section-title">Latest writing</h2>
+          <a class="text-link" href="/blog/">All posts</a>
+        </div>
+        {posts.map((post) => (
+          <a class:list={['post', !post.data.image && 'no-image']} href={getPostUrl(post)}>
+            {post.data.image && <img src={post.data.image} alt="" loading="lazy" />}
+            <div>
+              <h3>{post.data.title}</h3>
+              <p>{post.data.excerpt}</p>
+            </div>
+            <time datetime={post.data.date.toISOString().slice(0, 10)}>{dateFormat.format(post.data.date)}</time>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div>
+          <h2 id="contact-title">Let's work together</h2>
+          <p>Open to software engineering roles, freelance projects, and collaborations.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:kentaylorappdev@gmail.com">Email me</a>
+          <a class="btn" href="https://github.com/ktappdev">GitHub</a>
+          <a class="btn" href="https://gy.linkedin.com/in/ken-taylor-16006280">LinkedIn</a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <Footer />
 </Layout>
+
+<style>
+  .hero { padding-top: 56px; padding-bottom: 40px; }
+  h1 { font-size: 25.5vw; letter-spacing: -0.07em; line-height: 0.95; margin-left: -0.05em; }
+  h1 span { display: block; }
+  .intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: end; margin-top: 32px; }
+  .intro p { max-width: 34ch; font: clamp(1.05rem, 1.8vw, 1.375rem) / 1.6 var(--font-mono); }
+  .wave { display: flex; align-items: center; gap: 2px; height: 72px; margin-top: 48px; }
+  .wave i { flex: 1; min-width: 0; height: var(--h); border-radius: 1px; background: var(--color-accent); opacity: 0.85; }
+  .wave i.m { height: 2px; background: var(--color-muted); opacity: 1; }
+  .wave i:nth-child(n + 57) { display: none; }
+
+  .about, .posts { border-top: 1px solid var(--color-border); }
+  .about .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 64px; align-items: start; }
+  .about img { width: 100%; max-width: 320px; border: 1px solid var(--color-border); border-radius: 10px; box-shadow: -12px 12px 0 var(--color-accent); margin-left: 12px; }
+  .about p { max-width: 62ch; margin-top: 20px; color: #d4d4d4; font-size: 17px; }
+  .about .actions { margin-top: 32px; gap: 32px; }
+
+  .post { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; padding: 32px 0; border-top: 1px solid var(--color-border); }
+  .post img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
+  .post h3 { font-size: 1.3rem; }
+  .post p { max-width: 64ch; margin-top: 8px; color: var(--color-muted); font-size: 15px; }
+  .post time { font: 13px var(--font-mono); color: var(--color-muted); }
+  .post:hover h3 { color: var(--color-accent); }
+
+  .contact { padding: 56px 0; border-top: 1px solid var(--color-border); background: var(--color-surface); }
+  .contact .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 32px; }
+  .contact h2 { font-size: clamp(2rem, 4vw, 3rem); text-wrap: balance; }
+  .contact p { margin-top: 16px; color: var(--color-muted); font-size: 17px; }
+
+  @media (min-width: 640px) {
+    .hero { padding-top: 96px; }
+    h1 { font-size: clamp(4rem, 14.7vw, 13.4rem); white-space: nowrap; }
+    h1 span { display: inline-block; }
+    .intro { grid-template-columns: minmax(0, 1fr) auto; margin-top: 40px; }
+    .wave { gap: 3px; height: 104px; margin-top: 64px; }
+    .wave i:nth-child(n + 57) { display: block; }
+    .contact { padding: 80px 0; }
+  }
+  @media (min-width: 900px) {
+    .about .wrap { grid-template-columns: 320px minmax(0, 1fr); }
+    .about img { margin-left: 0; }
+    .post { grid-template-columns: 240px minmax(0, 1fr) 120px; gap: 32px; }
+    .post time { text-align: right; }
+    .post.no-image div { grid-column: 1 / 3; }
+  }
+</style>

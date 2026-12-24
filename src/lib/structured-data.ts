@@ -6,7 +6,7 @@ import {
   getPostUrl,
   type BlogPost,
 } from "./blog";
-import type { Project } from "./projects";
+import { getProjectUrl, type Project } from "./projects";
 import { absoluteUrl, SITE } from "./site";
 import { tagToSlug } from "./tags";
 
@@ -38,29 +38,60 @@ export function buildHomePageSchemas(projects?: Project[]): JsonLd[] {
           itemListElement: projects.map((project, index) => ({
             "@type": "ListItem",
             position: index + 1,
-            url: project.data.link || project.data.github || SITE.url,
+            url: getProjectUrl(project),
             name: project.data.title,
             item: {
               "@type": project.data.category === "site" ? "WebSite" : "SoftwareApplication",
               name: project.data.title,
               description: project.data.description,
-              url: project.data.link || project.data.github || SITE.url,
+              url: getProjectUrl(project),
               ...(project.data.category !== "site" && { applicationCategory: "WebApplication" }),
               ...(project.data.image && {
-                image: project.data.image.startsWith("http")
-                  ? project.data.image
-                  : absoluteUrl(project.data.image),
+                image: absoluteUrl(project.data.image),
               }),
-              offers: {
-                "@type": "Offer",
-                price: "0",
-                priceCurrency: "USD",
-              },
             },
           })),
         },
       }),
     },
+  ];
+}
+
+// List pages for products and projects. No offers: nothing is sold on this site.
+export function buildProjectListSchemas(
+  projects: Project[],
+  page: { path: string; name: string; description: string; crumb: string },
+): JsonLd[] {
+  const pageUrl = absoluteUrl(page.path);
+
+  return [
+    buildPersonSchema(),
+    buildWebSiteSchema(),
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: page.name,
+      description: page.description,
+      isPartOf: { "@id": WEBSITE_ID },
+      about: { "@id": PERSON_ID },
+      inLanguage: SITE.language,
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: projects.length,
+        itemListElement: projects.map((project, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: project.data.title,
+          url: getProjectUrl(project),
+        })),
+      },
+    },
+    buildBreadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: page.crumb, path: page.path },
+    ]),
   ];
 }
 
@@ -199,21 +230,22 @@ export function buildBreadcrumbSchema(
 // Tag pages are topical hubs, so they get the same ItemList treatment as the
 // blog index. Without it the page is just a breadcrumb with no statement about
 // what it lists.
-export function buildTagCollectionSchema(
+export function buildTagPageSchemas(
   tag: string,
   posts: BlogPost[],
-): JsonLd {
+): JsonLd[] {
   const pageUrl = absoluteUrl(`/blog/tag/${tagToSlug(tag)}/`);
   const displayTag = tag.charAt(0).toUpperCase() + tag.slice(1);
 
-  return {
+  // Person and WebSite come along so the @id references below resolve.
+  return [buildPersonSchema(), buildWebSiteSchema(), {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "@id": `${pageUrl}#webpage`,
     url: pageUrl,
     name: `${displayTag} Articles | ${SITE.name}`,
     description: `Posts tagged ${tag} by ${SITE.author.name}, a software engineer in ${SITE.author.location}.`,
-    isPartOf: { "@id": `${SITE.url}/blog/` },
+    isPartOf: { "@id": WEBSITE_ID },
     about: { "@id": PERSON_ID },
     inLanguage: SITE.language,
     mainEntity: {
@@ -226,7 +258,7 @@ export function buildTagCollectionSchema(
         name: post.data.title,
       })),
     },
-  };
+  }];
 }
 
 function buildPersonSchema(): JsonLd {

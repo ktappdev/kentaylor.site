@@ -44,14 +44,13 @@ Tailwind v4 automatically detects content - no `content: []` array needed.
 ## Project Stack
 - **Framework**: Astro 6.x (content layer with `legacy.collectionsBackwardsCompat`)
 - **Styling**: Tailwind CSS v4 + custom CSS
-- **UI Components**: React + Framer Motion
+- **UI Components**: Astro components; React + Framer Motion for blog islands
 - **Content**: MDX for blog posts and projects
-- **3D**: React Three Fiber (@react-three/fiber)
 
 ## Key Files
 - `src/styles/global.css` - Tailwind config + global styles
 - `src/content/blog/*.mdx` - Blog posts
-- `src/content/projects/*.mdx` - Project entries
+- `src/content/projects/*.mdx` - Products and projects. `page` picks `/products` or `/projects`, so each item is listed once
 - `src/content.config.ts` - Collection schemas (blog, projects)
 - `src/lib/site.ts` - Site constants, author identity, geo data
 - `src/lib/blog.ts` - Post helpers: slugs, reading time, OG fallback, tag counts
@@ -133,5 +132,5 @@ After writing, ask: would someone who knows the author recognize his voice? If t
 
 ## Lyricut (product advertised here)
 
-Lyricut (lyricut.com) is the main product promoted on this site. Its code lives in a separate monorepo at `/Users/kentaylor/developer/lyricut-editor` (see its `AGENTS.md`). Lyricut content here: `src/content/projects/lyricut.mdx`, `src/pages/cv/index.astro`, `src/content/blog/lyricut.mdx`, `src/components/Promo/LyricutPromo.astro`, `src/components/Projects/ProjectGrid.tsx`. When Lyricut's pricing, payment provider, apps or downloads change, update these. Facts to check against the Lyricut repo: plans and prices (`docs/payments/gumroad.md`), downloads (`src/lib/releases.ts`).
+Lyricut (lyricut.com) is the main product promoted on this site. Its code lives in a separate monorepo at `/Users/kentaylor/developer/lyricut-editor` (see its `AGENTS.md`). Lyricut content here: `src/content/projects/lyricut.mdx`, `src/pages/cv/index.astro`, `src/content/blog/lyricut.mdx`, `src/components/Promo/LyricutPromo.astro`, `public/images/products/lyricut-*.webp`. When Lyricut's pricing, payment provider, apps or downloads change, update these. Facts to check against the Lyricut repo: plans and prices (`docs/payments/gumroad.md`), downloads (`src/lib/releases.ts`).
 

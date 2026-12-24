@@ -1,0 +1,76 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navigation from '../../components/UI/Navigation.astro';
+import Footer from '../../components/UI/Footer.astro';
+import { getProjectsByPage, getProjectUrl } from '../../lib/projects';
+import { buildProjectListSchemas } from '../../lib/structured-data';
+
+const projects = await getProjectsByPage('projects');
+const groups = [
+  { id: 'work', title: 'Company and client work', items: projects.filter((p) => p.data.category === 'site') },
+  { id: 'code', title: 'Code on GitHub', items: projects.filter((p) => p.data.category === 'software') },
+];
+const title = 'Projects and Client Work | Ken Taylor';
+const description =
+  'Company, client and GitHub projects by Ken Taylor: Lugetech, Maad Radio, Hitman, SSH Thing, termigram, contexting and gitcomm.';
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonical="/projects/"
+  jsonLd={buildProjectListSchemas(projects, { path: '/projects/', name: title, description, crumb: 'Projects' })}
+>
+  <Navigation />
+
+  <main id="main-content">
+    <header class="wrap page-head">
+      <h1>Projects</h1>
+      <p>Work I have done: my company, client sites and tools on GitHub.</p>
+    </header>
+
+    <div class="wrap section">
+      {groups.map((group) => (
+        <section aria-labelledby={group.id}>
+          <h2 id={group.id} class="section-title">{group.title}</h2>
+          <ul>
+            {group.items.map((project) => (
+              <li>
+                <a href={getProjectUrl(project)}>
+                  <h3>{project.data.title}</h3>
+                  <p>{project.data.description}</p>
+                  <span class="tech">{project.data.technologies.join(', ')}</span>
+                  <span class="host">{new URL(getProjectUrl(project)).hostname.replace(/^www\./, '')}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <div class="actions">
+        <a class="text-link" href="https://github.com/ktappdev">All repositories on GitHub</a>
+        <a class="text-link" href="/products/">See the products</a>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  section { margin-bottom: 72px; }
+  ul { margin-top: 32px; list-style: none; border-bottom: 1px solid var(--color-border); }
+  li { border-top: 1px solid var(--color-border); }
+  a:not(.text-link) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 32px 0; }
+  li h3 { font-size: 1.3rem; }
+  li a:hover h3 { color: var(--color-accent); }
+  li p { max-width: 62ch; color: var(--color-muted); font-size: 15px; }
+  .tech, .host { font: 13px var(--font-mono); color: var(--color-muted); }
+  .host { color: var(--color-accent); }
+  @media (min-width: 900px) {
+    a:not(.text-link) { grid-template-columns: 240px minmax(0, 1fr) 200px; column-gap: 32px; }
+    li h3 { grid-row: span 2; }
+    .tech { grid-column: 2; }
+    .host { grid-column: 3; grid-row: 1; justify-self: end; }
+  }
+</style>

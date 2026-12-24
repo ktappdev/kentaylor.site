@@ -2,20 +2,20 @@ import { getCollection, type CollectionEntry } from "astro:content";
 
 export type Project = CollectionEntry<"projects">;
 
-export async function getPublishedProjects(): Promise<Project[]> {
-  const projects = await getCollection("projects");
+export async function getProjectsByPage(
+  page: Project["data"]["page"],
+): Promise<Project[]> {
+  const projects = await getCollection("projects", ({ data }) => data.page === page);
 
-  return projects.sort((left, right) => {
-    // Featured projects first
-    if (left.data.featured && !right.data.featured) return -1;
-    if (!left.data.featured && right.data.featured) return 1;
-    // Then by id (numeric comparison for correct ordering)
-    const leftId = parseInt(left.data.id, 10);
-    const rightId = parseInt(right.data.id, 10);
-    return leftId - rightId;
-  });
+  return projects.sort((left, right) => left.data.order - right.data.order);
 }
 
-export function getFeaturedProjects(projects: Project[]): Project[] {
-  return projects.filter((project) => project.data.featured);
+export function getProjectUrl(project: Project): string {
+  const url = project.data.link ?? project.data.github;
+
+  if (!url) {
+    throw new Error(`src/content/projects: "${project.data.title}" has no link or github URL`);
+  }
+
+  return url;
 }

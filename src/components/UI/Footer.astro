@@ -1,0 +1,25 @@
+---
+const links = [
+  { href: '/products/', label: 'Products' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/about/', label: 'About' },
+  { href: '/cv/', label: 'CV' },
+  { href: '/rss.xml', label: 'RSS' },
+  { href: 'https://github.com/ktappdev', label: 'GitHub' },
+  { href: 'https://x.com/ktappdev', label: 'X' },
+  { href: 'https://gy.linkedin.com/in/ken-taylor-16006280', label: 'LinkedIn' },
+  { href: 'mailto:kentaylorappdev@gmail.com', label: 'Email' },
+];
+---
+
+<footer class="border-t border-border py-12 font-mono text-[13px] text-muted">
+  <div class="wrap flex flex-wrap justify-between gap-6">
+    <p>&copy; {new Date().getFullYear()} Ken Taylor, Co-founder of Lugetech</p>
+    <ul class="flex list-none flex-wrap gap-6">
+      {links.map((link) => (
+        <li><a href={link.href} class="hover:text-text">{link.label}</a></li>
+      ))}
+    </ul>
+  </div>
+</footer>

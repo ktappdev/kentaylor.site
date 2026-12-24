@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import Navigation from '../../components/UI/Navigation';
-import Footer from '../../components/UI/Footer';
+import Navigation from '../../components/UI/Navigation.astro';
+import Footer from '../../components/UI/Footer.astro';
 import NewsletterEmbed from '../../components/Blog/NewsletterEmbed';
 import Breadcrumbs from '../../components/Blog/Breadcrumbs.astro';
 import AuthorCard from '../../components/Blog/AuthorCard.astro';
@@ -228,7 +228,7 @@ const jsonLd = [
       }
     }
   </style>
-  <Navigation client:load transition:persist />
+  <Navigation />
   
   <div class="relative">
     <div id="progress-bar" class="fixed top-0 left-0 h-1 bg-accent z-[100]" style="width: 0%"></div>
@@ -255,7 +255,7 @@ const jsonLd = [
       </nav>
     )}
     
-    <article id="main-content" class="pt-24 pb-16 min-h-screen">
+    <article id="main-content" class="pt-10 pb-16 min-h-screen">
     <div class="max-w-3xl mx-auto px-6">
       <Breadcrumbs
         items={[
@@ -348,34 +348,27 @@ const jsonLd = [
     </article>
   </div>
   
-  <Footer client:visible />
+  <Footer />
   
   <script>
-    function initProgressBar() {
+    // This module runs once per session, so the listeners are never duplicated.
+    // Elements are looked up on each call because page swaps replace them.
+    function updateProgress() {
       const progressBar = document.getElementById('progress-bar');
-      if (!progressBar) return;
-      
-      function updateProgress() {
-        const article = document.getElementById('main-content');
-        if (!article) return;
-        
-        const rect = article.getBoundingClientRect();
-        const viewportHeight = window.innerHeight;
-        const articleTop = rect.top;
-        const articleHeight = rect.height;
-        
-        const scrollProgress = viewportHeight - articleTop;
-        const maxProgress = articleHeight - viewportHeight;
-        const percentage = Math.min(100, Math.max(0, (scrollProgress / maxProgress) * 100));
-        
-        progressBar.style.width = `${percentage}%`;
-      }
-      
-      window.addEventListener('scroll', updateProgress);
-      window.addEventListener('resize', updateProgress);
-      updateProgress();
+      const article = document.getElementById('main-content');
+      if (!progressBar || !article) return;
+
+      const rect = article.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      const scrollProgress = viewportHeight - rect.top;
+      const maxProgress = rect.height - viewportHeight;
+      const percentage = Math.min(100, Math.max(0, (scrollProgress / maxProgress) * 100));
+
+      progressBar.style.width = `${percentage}%`;
     }
-    
-    document.addEventListener('DOMContentLoaded', initProgressBar);
+
+    window.addEventListener('scroll', updateProgress);
+    window.addEventListener('resize', updateProgress);
+    document.addEventListener('astro:page-load', updateProgress);
   </script>
 </Layout>

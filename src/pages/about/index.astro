@@ -1,7 +1,7 @@
 ---
 import Breadcrumbs from "../../components/Blog/Breadcrumbs.astro";
-import Footer from "../../components/UI/Footer";
-import Navigation from "../../components/UI/Navigation";
+import Footer from "../../components/UI/Footer.astro";
+import Navigation from "../../components/UI/Navigation.astro";
 import Layout from "../../layouts/Layout.astro";
 import { getPublishedBlogPosts, getPostUrl } from "../../lib/blog";
 import {
@@ -57,9 +57,9 @@ const socialLinks = [
   }}
   jsonLd={jsonLd}
 >
-  <Navigation client:load transition:persist />
+  <Navigation />
 
-  <main id="main-content" class="min-h-screen pt-24 pb-16">
+  <main id="main-content" class="min-h-screen pt-10 pb-16">
     <div class="mx-auto max-w-4xl px-6">
       <Breadcrumbs
         items={[
@@ -148,5 +148,5 @@ const socialLinks = [
     </div>
   </main>
 
-  <Footer client:visible />
+  <Footer />
 </Layout>

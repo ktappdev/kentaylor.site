@@ -1,7 +1,7 @@
 ---
 import Breadcrumbs from "../../components/Blog/Breadcrumbs.astro";
-import Footer from "../../components/UI/Footer";
-import Navigation from "../../components/UI/Navigation";
+import Footer from "../../components/UI/Footer.astro";
+import Navigation from "../../components/UI/Navigation.astro";
 import Layout from "../../layouts/Layout.astro";
 import { buildBreadcrumbSchema, buildProfilePageSchemas } from "../../lib/structured-data";
 import { SITE } from "../../lib/site";
@@ -97,7 +97,7 @@ const coreProjects = [
   {
     title: "Lyricut.com",
     stack: "Svelte, Go, PostgreSQL, PocketBase",
-    description: "Lyricut transcribes the track, flags every explicit word, and exports a radio-ready version.",
+    description: "Lyricut transcribes the track, flags explicit words, and exports a radio-ready version.",
   },
   {
     title: "Scan.gy",
@@ -154,9 +154,9 @@ const certifications = [
   type="website"
   jsonLd={jsonLd}
 >
-  <Navigation client:load transition:persist />
+  <Navigation />
 
-  <main id="main-content" class="min-h-screen pt-24 pb-16">
+  <main id="main-content" class="min-h-screen pt-10 pb-16">
     <div class="mx-auto max-w-5xl px-6">
       <Breadcrumbs
         items={[
@@ -175,7 +175,7 @@ const certifications = [
           Full-Stack Systems Engineer & AI Specialist
         </p>
         <p class="mt-2 text-muted">
-          67 Durban Street, Lodge, Georgetown
+          Georgetown, Guyana
         </p>
 
         <div class="mt-8 flex flex-wrap items-center gap-4">
@@ -365,5 +365,5 @@ const certifications = [
     </div>
   </main>
 
-  <Footer client:visible />
+  <Footer />
 </Layout>

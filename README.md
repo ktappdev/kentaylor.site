@@ -7,7 +7,6 @@ self-taught software engineer and entrepreneur in Georgetown, Guyana.
 
 - **Astro 6** (static output) with content-layer collections
 - **React 19** islands + **Framer Motion** for interactive components
-- **React Three Fiber** for the 3D hero scene
 - **Tailwind CSS v4** (CSS-first config, no `tailwind.config.js`)
 - **MDX** for blog posts and projects
 - **sharp** for build-time OG image generation
@@ -26,7 +25,7 @@ self-taught software engineer and entrepreneur in Georgetown, Guyana.
 
 ```
 src/
-  components/       Astro and React components (Blog, Hero, Projects, SEO, UI)
+  components/       Astro and React components (Blog, Products, Promo, SEO, UI)
   content/
     blog/*.mdx      Blog posts
     projects/*.mdx  Project entries

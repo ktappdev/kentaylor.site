@@ -21,17 +21,22 @@ const blogCollection = defineCollection({
   }),
 });
 
+// Every item is listed on exactly one of /products or /projects, chosen by `page`.
 const projectsCollection = defineCollection({
   type: 'content',
   schema: z.object({
-    id: z.string(),
+    page: z.enum(['products', 'projects']),
+    order: z.number(),
+    featured: z.boolean().default(false),
     title: z.string(),
     description: z.string(),
-    category: z.string(),
-    image: z.string(),
+    // Short line under the featured product's buttons, e.g. pricing.
+    note: z.string().optional(),
+    category: z.enum(['site', 'software']),
+    // Path under public/. Product cards need one; the projects list shows none.
+    image: z.string().startsWith('/').optional(),
     technologies: z.array(z.string()),
     link: z.string().url().optional(),
-    featured: z.boolean(),
     github: z.string().url().optional(),
   }),
 });

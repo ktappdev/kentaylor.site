@@ -1,0 +1,43 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navigation from '../../components/UI/Navigation.astro';
+import Footer from '../../components/UI/Footer.astro';
+import LyricutPromo from '../../components/Promo/LyricutPromo.astro';
+import ProductCard from '../../components/Products/ProductCard.astro';
+import { getProjectsByPage } from '../../lib/projects';
+import { buildProjectListSchemas } from '../../lib/structured-data';
+
+const products = await getProjectsByPage('products');
+const featured = products.filter((product) => product.data.featured);
+const others = products.filter((product) => !product.data.featured);
+const title = 'Products by Ken Taylor | Lyricut, ReviewIt.gy, Scan.gy';
+const description =
+  'Apps built by Ken Taylor that you can use today: Lyricut, ReviewIt.gy, Lugescan, Scan.gy, SecretNotez and Domain Echo.';
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonical="/products/"
+  jsonLd={buildProjectListSchemas(products, { path: '/products/', name: title, description, crumb: 'Products' })}
+>
+  <Navigation />
+
+  <main id="main-content">
+    <header class="wrap page-head pb-12">
+      <h1>Products</h1>
+      <p>Things I built that you can use today. Each one lives on its own site.</p>
+    </header>
+
+    {featured.map((product) => <LyricutPromo product={product} eager />)}
+
+    <div class="wrap section">
+      <div class="card-grid card-grid-lead">
+        {others.map((product) => <ProductCard product={product} heading="h2" />)}
+      </div>
+      <p class="mt-12"><a class="text-link" href="/projects/">Past projects and client work</a></p>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

@@ -14,7 +14,8 @@ interface SeoImage {
 interface Props {
   title: string;
   description: string;
-  canonical?: string;
+  /** Pass false for pages with no URL of their own, such as the 404. */
+  canonical?: string | false;
   image?: SeoImage;
   keywords?: string[];
   robots?: string;
@@ -47,7 +48,7 @@ const {
   jsonLd,
 } = Astro.props;
 
-const canonicalUrl = absoluteUrl(canonical);
+const canonicalUrl = canonical === false ? undefined : absoluteUrl(canonical);
 const imageUrl = absoluteUrl(image.src);
 const authorPageUrl = absoluteUrl(authorUrl);
 const keywordContent = keywords.filter(Boolean).join(", ");
@@ -58,7 +59,7 @@ const keywordContent = keywords.filter(Boolean).join(", ");
 <meta name="robots" content={robots} />
 {keywordContent && <meta name="keywords" content={keywordContent} />}
 
-<link rel="canonical" href={canonicalUrl} />
+{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 <link rel="author" href={authorPageUrl} />
 <link
   rel="alternate"
@@ -70,7 +71,7 @@ const keywordContent = keywords.filter(Boolean).join(", ");
 <meta name="theme-color" content={SITE.themeColor} />
 
 <meta property="og:type" content={type} />
-<meta property="og:url" content={canonicalUrl} />
+{canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
 <meta property="og:site_name" content={SITE.name} />
 <meta property="og:locale" content={SITE.locale} />
 <meta property="og:title" content={title} />
@@ -87,7 +88,7 @@ const keywordContent = keywords.filter(Boolean).join(", ");
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content={SITE.author.socialHandle} />
 <meta name="twitter:creator" content={SITE.author.socialHandle} />
-<meta name="twitter:url" content={canonicalUrl} />
+{canonicalUrl && <meta name="twitter:url" content={canonicalUrl} />}
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageUrl} />

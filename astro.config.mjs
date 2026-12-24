@@ -82,6 +82,8 @@ for (const post of blogPosts) {
 // A noindex page must not also be advertised in the sitemap.
 const noindexPaths = new Set([
   '/blog/search/',
+  // Not announced as ready yet; the privacy page under it stays listed.
+  '/landing/sshthing/',
   ...[...tagPostCounts]
     .filter(([, count]) => count < 2)
     .map(([slug]) => `/blog/tag/${slug}/`),

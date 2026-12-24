@@ -1,14 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Navigation from '../components/UI/Navigation';
-import Footer from '../components/UI/Footer';
+import Navigation from '../components/UI/Navigation.astro';
+import Footer from '../components/UI/Footer.astro';
 
 const pageTitle = '404 - Page Not Found | Ken Taylor';
 const pageDescription = 'The page you are looking for does not exist.';
 ---
 
-<Layout title={pageTitle} description={pageDescription}>
-  <Navigation client:load transition:persist />
+<Layout title={pageTitle} description={pageDescription} robots="noindex" canonical={false}>
+  <Navigation />
   
   <main id="main-content" class="min-h-screen flex items-center justify-center px-6">
     <div class="text-center">
@@ -27,5 +27,5 @@ const pageDescription = 'The page you are looking for does not exist.';
     </div>
   </main>
   
-  <Footer client:visible />
+  <Footer />
 </Layout>

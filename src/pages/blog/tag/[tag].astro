@@ -1,11 +1,11 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
-import Navigation from '../../../components/UI/Navigation';
-import Footer from '../../../components/UI/Footer';
+import Navigation from '../../../components/UI/Navigation.astro';
+import Footer from '../../../components/UI/Footer.astro';
 import BlogCard from '../../../components/Blog/BlogCard';
 import Breadcrumbs from '../../../components/Blog/Breadcrumbs.astro';
 import { getPublishedBlogPosts } from '../../../lib/blog';
-import { buildBreadcrumbSchema, buildTagCollectionSchema } from '../../../lib/structured-data';
+import { buildBreadcrumbSchema, buildTagPageSchemas } from '../../../lib/structured-data';
 import { tagToSlug } from '../../../lib/tags';
 
 export const getStaticPaths = async () => {
@@ -38,7 +38,7 @@ const keywords = [
 // but out of the index. SeoHead falls back to index,follow when this is undefined.
 const robots = postCount < 2 ? 'noindex,follow' : undefined;
 const jsonLd = [
-  buildTagCollectionSchema(tag, posts),
+  ...buildTagPageSchemas(tag, posts),
   buildBreadcrumbSchema([
     { name: 'Home', path: '/' },
     { name: 'Blog', path: '/blog/' },
@@ -48,9 +48,9 @@ const jsonLd = [
 ---
 
 <Layout title={pageTitle} description={pageDescription} keywords={keywords} robots={robots} jsonLd={jsonLd}>
-  <Navigation client:load transition:persist />
+  <Navigation />
   
-  <main id="main-content" class="pt-24 pb-16 min-h-screen">
+  <main id="main-content" class="pt-10 pb-16 min-h-screen">
     <div class="max-w-4xl mx-auto px-6">
       <Breadcrumbs
         items={[
@@ -75,5 +75,5 @@ const jsonLd = [
     </div>
   </main>
   
-  <Footer client:visible />
+  <Footer />
 </Layout>
