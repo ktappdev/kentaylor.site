@@ -19,7 +19,7 @@ export const SITE = {
     country: "Guyana",
     countryCode: "GY",
     geo: { latitude: 6.8013, longitude: -58.1551 },
-    email: "kentaylorappdev@gmail.com",
+    email: "hello@kentaylor.dev",
     shortBio:
       "Self-taught software engineer and entrepreneur from Georgetown, Guyana.",
     longBio:
@@ -33,6 +33,7 @@ export const SITE = {
       "TypeScript",
       "Artificial Intelligence",
       "Large Language Models",
+      "Application Security",
       "Self-Hosting",
       "Cloud Infrastructure",
       "Web Development",
@@ -44,7 +45,7 @@ export const SITE = {
     sameAs: [
       "https://github.com/ktappdev",
       "https://x.com/ktappdev",
-      "https://gy.linkedin.com/in/ken-taylor-16006280",
+      "https://www.linkedin.com/in/kentaylorappdev/",
     ],
   },
 } as const;

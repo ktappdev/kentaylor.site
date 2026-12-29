@@ -9,8 +9,8 @@ import { getPublishedBlogPosts } from "../../lib/blog";
 
 const recentPosts = (await getPublishedBlogPosts()).slice(0, 3);
 
-const pageTitle = "Ken Taylor | Full-Stack Systems Engineer CV";
-const pageDescription = "Curriculum Vitae of Ken Taylor — Full-Stack Systems Engineer & AI Specialist based in Georgetown, Guyana. Specializing in Go, Rust, AI/LLM systems, and production infrastructure.";
+const pageTitle = "Ken Taylor | Application Security & Systems Engineer CV";
+const pageDescription = "CV of Ken Taylor, an application security and systems engineer in Georgetown, Guyana. Lead developer of Lugescan. Works in Go, TypeScript, Rust and Linux.";
 
 const jsonLd = [
   ...buildProfilePageSchemas(recentPosts, {
@@ -25,7 +25,7 @@ const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "Resume",
-    name: "Ken Taylor - Full-Stack Systems Engineer CV",
+    name: "Ken Taylor - Application Security & Systems Engineer CV",
     description: pageDescription,
     url: `${SITE.url}/cv/`,
     person: {
@@ -70,70 +70,91 @@ const jsonLd = [
 
 const technicalStack = [
   {
-    category: "Languages",
-    items: ["Golang", "Rust", "TypeScript", "SQL"],
+    category: "Security",
+    items: ["Vulnerability assessment", "Web application testing", "TLS and security headers", "Access control testing", "Server hardening", "Findings and remediation reporting"],
   },
   {
-    category: "Web Architecture",
-    items: ["Next.js", "Astro", "SvelteKit", "HTML"],
+    category: "Systems & Networks",
+    items: ["Linux", "Docker", "Caddy and Nginx", "Cloudflare and DNS", "SSH and auditd", "VPS administration"],
   },
   {
-    category: "Data & DevOps",
-    items: ["MongoDB", "PostgreSQL", "SQLite", "Supabase", "PocketBase"],
+    category: "Development",
+    items: ["Go", "TypeScript", "Rust", "Bash", "SQL", "Next.js, Svelte and Astro", "AI/LLM integration"],
   },
   {
-    category: "Cybersecurity & Infrastructure",
-    items: ["Cybersecurity", "Server Hardening", "Vulnerability Scanning", "TLS/WAF Protection"],
+    category: "Databases",
+    items: ["PostgreSQL", "SQLite", "MongoDB", "Redis", "PocketBase", "Supabase"],
   },
+];
 
+const securityWork = [
+  "Automating security scanning since November 2022, work that became Lugescan in 2026.",
+  "Led development of a platform that checks websites and web apps for open ports, weak TLS, missing security headers, insecure cookies, exposed paths, injection points, leaked API keys and known CVEs.",
+  "Built OWASP-aligned, web application, network and WordPress scan types, plus signed-in testing for access control and privilege escalation flaws.",
+  "Designed reports that give the severity, evidence and recommended fix for each finding, with retests of individual findings.",
+  "Made authorisation part of the process: scans run only on domains whose ownership has been verified.",
 ];
 
 const coreProjects = [
   {
     title: "ReviewIt.gy",
+    link: "https://reviewit.gy",
     stack: "Next.js, Go, PostgreSQL, Redis",
-    description: "An online review platform for sharing experiences and opinions on products and services.",
+    description: "Customer reviews of businesses, products and services across Guyana.",
   },
   {
-    title: "Lyricut.com",
-    stack: "Svelte, Go, PostgreSQL, PocketBase",
-    description: "Lyricut transcribes the track, flags explicit words, and exports a radio-ready version.",
+    title: "Lyricut",
+    link: "https://lyricut.com",
+    stack: "Svelte, Go, PocketBase",
+    description: "Transcribes songs, flags explicit words and exports clean radio edits.",
   },
   {
     title: "Scan.gy",
+    link: "https://scan.gy",
     stack: "Next.js, Go, MongoDB",
-    description: "A URL shortening and QR code generation service.",
+    description: "Short links and QR codes for Guyanese businesses.",
   },
   {
-    title: "Lugescan.com",
-    stack: "Svelte, Go, SQL, LLMs",
-    description: "A domain scanning and security platform for real-time web threat analysis and security inspection.",
+    title: "SecretNotez",
+    link: "https://secretnotez.com",
+    stack: "Go",
+    description: "Encrypted notes with no account, unlocked by the user's passphrase.",
   },
 ];
 
 const experience = [
   {
+    role: "Co-Founder & Software Engineer",
+    company: "Lugetech, Georgetown, Guyana",
+    period: "2021 to Present",
+    points: [
+      "Co-founded a small software and cybersecurity company serving businesses in Guyana.",
+      "Provision, harden and maintain production Linux servers, with applications deployed through Docker and PM2.",
+      "Configure Caddy and Nginx reverse proxies, HTTPS, PostgreSQL and Redis for live services.",
+    ],
+  },
+  {
     role: "Studio Engineer / Music Producer",
-    company: "Maad Radio 97.5 FM - Georgetown, Guyana (Remote)",
+    company: "Maad Radio 97.5 FM, Georgetown, Guyana (Remote)",
     period: "2012 to Present",
-    description: "",
+    points: [],
   },
 ];
 
 const certifications = [
-  {
-    title: "Master Golang Programming from Fundamentals to Concurrency",
-    issuer: "EDUCBA",
-    date: "August 5, 2026",
-    link: "https://coursera.org/share/54e2aa035e749894bbed3095fd72dae7",
-    image: "/images/coursera-golang.png",
-  },
   {
     title: "Cyber Security Fundamentals",
     issuer: "University of London",
     date: "July 19, 2026",
     link: "https://coursera.org/share/2ff823307adc11d32da031d966fd98d1",
     image: "/images/coursera-cybersecurity.png",
+  },
+  {
+    title: "Master Golang Programming from Fundamentals to Concurrency",
+    issuer: "EDUCBA",
+    date: "August 5, 2026",
+    link: "https://coursera.org/share/54e2aa035e749894bbed3095fd72dae7",
+    image: "/images/coursera-golang.png",
   },
 ];
 ---
@@ -144,9 +165,9 @@ const certifications = [
   canonical="/cv/"
   keywords={[
     'Ken Taylor',
-    'Full-Stack Engineer',
+    'Application Security',
     'Systems Engineer',
-    'AI Specialist',
+    'Lugescan',
     'Go Developer',
     'Rust Developer',
     'Guyana',
@@ -172,7 +193,7 @@ const certifications = [
         </p>
         <h1 class="mt-4 text-5xl font-bold md:text-6xl">Ken Taylor</h1>
         <p class="mt-4 text-xl text-muted">
-          Full-Stack Systems Engineer & AI Specialist
+          Application Security & Systems Engineer
         </p>
         <p class="mt-2 text-muted">
           Georgetown, Guyana
@@ -212,28 +233,50 @@ const certifications = [
 
       <!-- Technical Profile -->
       <section class="mb-12 rounded-2xl border border-border bg-surface/70 p-8">
-        <h2 class="text-2xl font-bold">Professional Summary</h2>
+        <h2 class="text-2xl font-bold">Profile</h2>
         <p class="mt-4 text-muted leading-relaxed">
-          Self-taught Systems & Cybersecurity Engineer with a decade of experience architecting, hardening, and deploying production infrastructure and localized microservices within the Guyanese market. Proficient in Linux administration, vulnerability mitigation, reverse proxies, and high-performance backend systems.
+          Self-taught engineer with a decade of experience building, hardening and running production systems in Guyana. Lead developer of Lugescan, a security scanning platform for websites and web apps. I understand applications from the code to the server they run on, so I can find a weakness, explain the risk in plain language and recommend a practical fix.
         </p>
       </section>
 
-      <!-- Some Projects -->
+      <!-- Security Experience -->
       <section class="mb-12">
-        <h2 class="mb-6 text-2xl font-bold">Some Projects</h2>
-        <ul class="rounded-xl border border-border bg-surface/50 p-6 space-y-2 text-muted leading-relaxed list-disc pl-10">
-          <li>Provision and manage production VPS infrastructure for my projects and businesses in Guyana.</li>
-          <li>Harden Linux servers and deploy applications using Docker and PM2.</li>
-          <li>Configure PostgreSQL, Redis, and reverse proxies with Caddy or Nginx.</li>
-          <li>Built and deployed localized solutions like lyricut.com, reviewit.gy, lugescan.com, scangy.com and others. All microservices hosted on my own VPS.</li>
-          <li>Managed end-to-end infrastructure including server hardening, SEO optimization, and database management.</li>
-          <li><strong class="text-foreground">Placed 2nd at the OPM's 2026 Innovation Challenge</strong></li>
-        </ul>
+        <h2 class="mb-6 text-2xl font-bold">Security Experience</h2>
+        <article class="rounded-xl border border-border bg-surface/50 p-6">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="text-xl font-bold">Lead Developer, <a class="text-accent hover:underline" href="https://lugescan.com">Lugescan</a></h3>
+            <span class="font-mono text-sm text-accent">2026 to Present</span>
+          </div>
+          <ul class="mt-3 space-y-2 text-muted leading-relaxed list-disc pl-5">
+            {securityWork.map((point) => <li>{point}</li>)}
+          </ul>
+        </article>
+      </section>
+
+      <!-- Professional Experience -->
+      <section class="mb-12">
+        <h2 class="mb-6 text-2xl font-bold">Work History</h2>
+        <div class="space-y-4">
+          {experience.map((exp) => (
+            <article class="rounded-xl border border-border bg-surface/50 p-6">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="text-xl font-bold">{exp.role}</h3>
+                <span class="font-mono text-sm text-accent">{exp.period}</span>
+              </div>
+              <p class="mt-2 text-muted">{exp.company}</p>
+              {exp.points.length > 0 && (
+                <ul class="mt-3 space-y-2 text-muted leading-relaxed list-disc pl-5">
+                  {exp.points.map((point) => <li>{point}</li>)}
+                </ul>
+              )}
+            </article>
+          ))}
+        </div>
       </section>
 
       <!-- Technical Stack -->
       <section class="mb-12">
-        <h2 class="mb-6 text-2xl font-bold">Technical Stack & Infrastructure</h2>
+        <h2 class="mb-6 text-2xl font-bold">Technical Skills</h2>
         <div class="grid gap-4 md:grid-cols-2">
           {technicalStack.map((stack) => (
             <article class="rounded-xl border border-border bg-surface/50 p-6">
@@ -253,35 +296,29 @@ const certifications = [
         </div>
       </section>
 
-      <!-- Core Engineering Projects -->
+      <!-- Independent Products -->
       <section class="mb-12">
-        <h2 class="mb-6 text-2xl font-bold">Project Portfolio</h2>
+        <h2 class="mb-6 text-2xl font-bold">Independent Products</h2>
+        <p class="-mt-3 mb-6 text-muted">I designed and built these, and I host them on my own VPS.</p>
         <div class="space-y-4">
           {coreProjects.map((project) => (
             <article class="rounded-xl border border-border bg-surface/50 p-6 transition-colors hover:border-accent/50">
-              <h3 class="text-xl font-bold">{project.title}</h3>
+              <h3 class="text-xl font-bold"><a class="hover:text-accent" href={project.link}>{project.title}</a></h3>
               <p class="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-accent">{project.stack}</p>
               <p class="mt-3 text-muted leading-relaxed">{project.description}</p>
-              <p class="mt-2 text-sm text-muted/80">I'm responsible for all parts and selfhost on my own VPS.</p>
             </article>
           ))}
         </div>
       </section>
 
-      <!-- Professional Experience -->
+      <!-- Award -->
       <section class="mb-12">
-        <h2 class="mb-6 text-2xl font-bold">Work History</h2>
-        <div class="space-y-4">
-          {experience.map((exp) => (
-            <article class="rounded-xl border border-border bg-surface/50 p-6">
-              <div class="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 class="text-xl font-bold">{exp.role}</h3>
-                <span class="font-mono text-sm text-accent">{exp.period}</span>
-              </div>
-              <p class="mt-2 text-muted">{exp.company}</p>
-            </article>
-          ))}
-        </div>
+        <h2 class="mb-6 text-2xl font-bold">Award</h2>
+        <article class="rounded-xl border border-border bg-surface/50 p-6">
+          <h3 class="text-xl font-bold">Second Place, Senior Category</h3>
+          <p class="mt-2 text-muted">Innovation Challenge 2026, Office of the Prime Minister</p>
+          <p class="mt-3 text-muted leading-relaxed">Sole developer on Lugetech's three-person team. I built the Skills Gap prototype over the three-day hackathon. <a class="text-accent hover:underline" href="/blog/innovation-challenge-2026/">Read about it</a>.</p>
+        </article>
       </section>
 
       <!-- Certifications -->
@@ -317,20 +354,6 @@ const certifications = [
         </div>
       </section>
 
-      <!-- My Projects -->
-      <section class="mb-12 rounded-2xl border border-border bg-surface/70 p-8">
-        <h2 class="text-2xl font-bold">My Projects</h2>
-        <nav class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-muted">
-          <a class="text-accent hover:underline" href="https://github.com/ktappdev" target="_blank" rel="noopener noreferrer">github.com/ktappdev</a>
-          <a class="hover:text-accent" href="https://www.reviewit.gy" target="_blank" rel="noopener noreferrer">www.reviewit.gy</a>
-          <a class="hover:text-accent" href="https://www.scan.gy" target="_blank" rel="noopener noreferrer">www.scan.gy</a>
-          <a class="hover:text-accent" href="https://www.secretnotez.com" target="_blank" rel="noopener noreferrer">www.secretnotez.com</a>
-          <a class="hover:text-accent" href="https://www.lyricut.com" target="_blank" rel="noopener noreferrer">www.lyricut.com</a>
-          <a class="hover:text-accent" href="https://www.domainecho.site" target="_blank" rel="noopener noreferrer">www.domainecho.site</a>
-          <a class="hover:text-accent" href="https://www.lugescan.com" target="_blank" rel="noopener noreferrer">www.lugescan.com</a>
-        </nav>
-      </section>
-
       <!-- CTA Section -->
       <section class="rounded-2xl border border-accent/30 bg-accent/5 p-8 text-center">
         <h2 class="text-2xl font-bold">Let's Work Together</h2>
@@ -353,7 +376,7 @@ const certifications = [
             View GitHub
           </a>
           <a
-            href="https://gy.linkedin.com/in/ken-taylor-16006280"
+            href="https://www.linkedin.com/in/kentaylorappdev/"
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 font-mono text-sm text-muted transition-colors hover:border-accent hover:text-accent"
